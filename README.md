@@ -47,3 +47,9 @@ break the alignment.
 Left pane: state, address, connect command, root state, SELinux mode, adbd state, the port
 property, the number of trusted keys. Right pane: every command the app ran, with its real
 result, and it follows the newest line.
+
+## License
+
+MIT. You may use, change and share this app, also commercially, if you keep the copyright
+notice. The license covers this app's code only. It does not give you the Snapmaker platform
+key, and it does not change the printer's firmware license.
