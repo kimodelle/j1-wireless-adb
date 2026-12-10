@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small white icon for the keepalive notification in the J1 panel. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11,1h2v3h4l2,3h2v2h-2v6h2v2h-2l-2,3h-4v2h-2v-2H7l-2,-3H3v-2h2V9H3V7h2l2,-3h4zM8,7v10h8V7zM10,9h2v2h-2zM13,9h1v2h-1z" />
+</vector>

@@ -1,0 +1,33 @@
+// Top-level build file. The printer image is Android 7.1 (API 25) and the app was written
+// against AGP 3.5.3 / Gradle 5.4.1, so those versions are pinned here.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:3.5.3'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Java 8 everywhere: the sources use lambdas and effectively final locals, and AGP 3.x
+// otherwise compiles at 1.6 and rejects them.
+subprojects {
+    afterEvaluate { project ->
+        if (project.hasProperty('android')) {
+            android {
+                compileOptions {
+                    sourceCompatibility JavaVersion.VERSION_1_8
+                    targetCompatibility JavaVersion.VERSION_1_8
+                }
+            }
+        }
+    }
+}

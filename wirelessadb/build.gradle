@@ -1,0 +1,43 @@
+apply plugin: 'com.android.application'
+
+// Standalone "Wireless ADB" switch for the J1 printer screen (Android 7.1).
+//
+// The stock image has no adb-over-network option: adbd only starts on TCP when
+// service.adb.tcp.port is set before the daemon starts. This app sets that property,
+// restarts adbd and reports whether the port really answers.
+//
+// The manifest declares sharedUserId="android.uid.shell", so the process runs as the shell
+// UID (2000) and may write service.adb.tcp.port without a root prompt. The APK must be
+// signed with the platform key for that UID to be accepted. No AndroidX, and its own version
+// counter, so it can be installed next to the launcher without touching version.properties.
+android {
+    compileSdkVersion 28
+    buildToolsVersion "28.0.3"
+
+    defaultConfig {
+        applicationId "com.snapmaker.j1wirelessadb"
+        minSdkVersion 25
+        targetSdkVersion 28
+        versionCode 24
+        versionName "1.0-shell.23"
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            outputFileName = "j1wirelessadb-${variant.name}.apk"
+        }
+    }
+}

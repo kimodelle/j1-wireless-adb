@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.snapmaker.j1wirelessadb"
+    android:sharedUserId="android.uid.shell">
+
+    <uses-sdk
+        android:minSdkVersion="25"
+        android:targetSdkVersion="28" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- sharedUserId android.uid.shell puts the process in the shell UID (2000) and the
+         shell SELinux domain. Android 7.1 labels service.adb.tcp.port as shell_prop, and
+         that domain may write it; a system (1000) or normal app UID may not. The APK must
+         be signed with the platform key, so it can only be installed by a platform signer
+         such as the J1 launcher. -->
+    <application
+        android:allowBackup="false"
+        android:label="Wireless ADB"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="Wireless ADB"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Controlled from an existing adb session, for example:
+             am broadcast -a com.snapmaker.j1wirelessadb.ENABLE with an int extra 'port'. -->
+        <receiver
+            android:name=".ControlReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.snapmaker.j1wirelessadb.ENABLE" />
+                <action android:name="com.snapmaker.j1wirelessadb.DISABLE" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".EnableService"
+            android:exported="false" />
+
+        <!-- Foreground service: its notification is the panel entry that shows the state and
+             keeps the app and the port alive. -->
+        <service
+            android:name=".KeepAliveService"
+            android:exported="false" />
+    </application>
+</manifest>

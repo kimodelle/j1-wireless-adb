@@ -1,0 +1,4 @@
+// One module only: the Wireless ADB switch. Keep the module path identical to the source
+// tree so a change can move between the two without edits.
+rootProject.name = 'j1-wireless-adb'
+include ':wirelessadb'
